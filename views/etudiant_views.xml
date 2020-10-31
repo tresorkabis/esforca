@@ -1,0 +1,61 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_etudiant_tree">
+            <field name="name">esforca.etudiant.tree</field>
+            <field name="model">esforca.etudiant</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des etudiants">
+                    <field name="complete_name"/>
+                    <field name="promotion"/>
+                    <field name="section"/>
+                    <field name="points"/>
+                    <field name="recours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_etudiant_form">
+            <field name="name">esforca.etudiant.form</field>
+            <field name="model">esforca.etudiant</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire etudiant">
+                    <sheet>
+                        <div>
+                            <field name="photo" widget='image' class="oe_left oe_avatar"/>
+                            <div>
+                                <h1>
+                                    <field name="name" placeholder="Nom" style="width: 80%%"/>
+                                    <br/>
+                                    <field name="postnom" placeholder="Postnom" style="width: 40%%"/>
+                                    <field name="prenom" placeholder="Prénom" style="width: 40%%"/>
+                                </h1>
+                            </div>
+                        </div>
+                        <group col="6">
+                            <field name="promotion" colspan="3"/>
+                            <field name="section" colspan="3"/>
+                        </group>
+                        <notebook>
+                            <page string="Grille">
+                                <field name="points" nolabel="1"/>
+                            </page>
+                            <page string="Recours">
+                                <field name="recours" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_etudiant_action">
+            <field name="name">Etudiant</field>
+            <field name="res_model">esforca.etudiant</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_etudiant" parent="esforca_root" action="esforca_etudiant_action"/>
+
+    </data>
+</odoo>

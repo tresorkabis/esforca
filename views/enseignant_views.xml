@@ -1,0 +1,41 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_enseignant_tree">
+            <field name="name">esforca.enseignant.tree</field>
+            <field name="model">esforca.enseignant</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des enseignants">
+                    <field name="name"/>
+                    <field name="cours"/>
+                    <field name="recours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_enseignant_form">
+            <field name="name">esforca.enseignant.form</field>
+            <field name="model">esforca.enseignant</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire enseignant">
+                    <sheet>
+                        <group col="4">
+                            <field name="name" colspan="4"/>
+                            <field name="cours" colspan="2"/>
+                            <field name="recours" colspan="2"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_enseignant_action">
+            <field name="name">Enseignant</field>
+            <field name="res_model">esforca.enseignant</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_enseignant" parent="esforca_root" action="esforca_enseignant_action"/>
+
+    </data>
+</odoo>

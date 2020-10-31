@@ -1,0 +1,49 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_section_tree">
+            <field name="name">esforca.section.tree</field>
+            <field name="model">esforca.section</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des sections">
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="etudiants"/>
+                    <field name="promotions"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_section_form">
+            <field name="name">esforca.section.form</field>
+            <field name="model">esforca.section</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire section">
+                    <sheet>
+                        <group col="4">
+                            <field name="name" colspan="2"/>
+                            <field name="description" colspan="2"/>
+                        </group>
+                        <notebook>
+                            <page string="Etudiants">
+                                <field name="etudiants" nolabel="1"/>
+                            </page>
+                            <page string="Promotions">
+                                <field name="promotions" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_section_action">
+            <field name="name">Section</field>
+            <field name="res_model">esforca.section</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_section" parent="esforca_root" action="esforca_section_action"/>
+
+    </data>
+</odoo>
