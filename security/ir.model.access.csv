@@ -1,16 +1,12 @@
 id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
 access_esforca_etudiant_manager,esforca.etudiant.manager,model_esforca_etudiant,group_esforca_manager,1,1,1,1
 access_esforca_promotion_manager,esforca.promotion.manager,model_esforca_promotion,group_esforca_manager,1,1,1,1
-access_esforca_section_manager,esforca.section.manager,model_esforca_section,group_esforca_manager,1,1,1,1
 access_esforca_cours_manager,esforca.cours.manager,model_esforca_cours,group_esforca_manager,1,1,1,1
-access_esforca_point_manager,esforca.point.manager,model_esforca_point,group_esforca_manager,1,1,1,1
 access_esforca_recours_manager,esforca.recours.manager,model_esforca_recours,group_esforca_manager,1,1,1,1
 access_esforca_enseignant_manager,esforca.enseignant.manager,model_esforca_enseignant,group_esforca_manager,1,1,1,1
 
 access_esforca_etudiant_user,esforca.etudiant.user,model_esforca_etudiant,group_esforca_user,1,1,0,0
 access_esforca_promotion_user,esforca.promotion.user,model_esforca_promotion,group_esforca_user,1,0,0,0
-access_esforca_section_user,esforca.section.user,model_esforca_section,group_esforca_user,1,0,0,0
 access_esforca_cours_user,esforca.cours.user,model_esforca_cours,group_esforca_user,1,0,0,0
-access_esforca_point_user,esforca.point.user,model_esforca_point,group_esforca_user,1,0,0,0
 access_esforca_recours_user,esforca.recours.user,model_esforca_recours,group_esforca_user,1,1,1,0
 access_esforca_enseignant_user,esforca.enseignant.user,model_esforca_enseignant,group_esforca_user,1,0,0,0

@@ -8,9 +8,11 @@
                 <tree string="Liste des recours">
                     <field name="name"/>
                     <field name="etudiant"/>
+                    <field name="mention"/>
                     <field name="cours"/>
                     <field name="enseignant"/>
                     <field name="nature"/>
+                    <field name="user_id"/>
                 </tree>
             </field>
         </record>
@@ -21,14 +23,16 @@
             <field name="arch" type="xml">
                 <form string="Formulaire recours">
                     <sheet>
-                        <group col="6">
-                            <field name="name" colspan="3"/>
-                            <field name="promotion" colspan="3"/>
-                            <field name="etudiant" colspan="3" domain="[('promotion','=',promotion)]"/>
-                            <field name="cours" colspan="3" domain="[('promotion','=',promotion)]" />
-                            <field name="enseignant" colspan="3"/>
-                            <field name="nature" colspan="3"/>
-                            <field name="description" colspan="3"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="promotion"/>
+                            <field name="etudiant" domain="[('promotion','=',promotion)]"/>
+                            <field name="mention"/>
+                            <field name="cours" domain="[('promotion','=',promotion)]" />
+                            <field name="enseignant" />
+                            <field name="nature" />
+                            <field name="description" />
+                            <field name="user_id" readonly="1"/>
                         </group>
                     </sheet>
                 </form>
@@ -41,7 +45,7 @@
             <field name="view_mode">tree,form</field>
         </record>
 
-        <menuitem id="menu_recours" parent="esforca_root" action="esforca_recours_action"/>
+        <menuitem id="menu_recours" parent="esforca_root" action="esforca_recours_action" sequence="0"/>
 
     </data>
 </odoo>

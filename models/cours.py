@@ -14,40 +14,16 @@ class cours(models.Model):
     promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
     enseignant = fields.Many2one('esforca.enseignant', string="Enseignant", required=True)
     ponderation = fields.Integer(string="Pondération")
-    points = fields.One2many('esforca.point','cours',"Points")
 
     @api.depends('name', 'promotion')
     def _compute_complete_name(self):
         for c in self:
             if c.promotion:
-                c.complete_name = '%s (%s)' % (c.name, c.promotion.complete_name)
+                c.complete_name = '%s (%s)' % (c.name, c.promotion.name)
             else:
                 c.complete_name = c.name
     
 cours()
-
-class point(models.Model):
-    _name = 'esforca.point'
-    _description = "Les points"
-    _rec_name = 'complete_name'
-    _order = 'complete_name'
-    
-    name = fields.Char(string="Valeur", required=True)
-    etudiant = fields.Many2one('esforca.etudiant', string="Etudiant", required=True)
-    promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
-    cours = fields.Many2one('esforca.cours', string="Cours", required=True)
-    complete_name = fields.Char("Point", compute='_compute_complete_name',
-        store=True)
-    
-    @api.depends('name', 'etudiant', 'cours')
-    def _compute_complete_name(self):
-        for p in self:
-            if p.section :
-                p.complete_name = '%s %s' % (p.etudiant.name, p.cours.name)
-            else:
-                p.complete_name = p.etudiant.name
-    
-point()
 
 class recours(models.Model):
     _name = 'esforca.recours'
@@ -58,18 +34,35 @@ class recours(models.Model):
     cours = fields.Many2one('esforca.cours', string="Cours", required=True)
     enseignant = fields.Many2one('esforca.enseignant', string="Enseignant", required=True)
     promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
+    user_id = fields.Many2one('res.users', string="Enregistré par", default=lambda self: self.env.user)
     nature = fields.Selection([
                                 ("O","Omission de cote"),
+                                ("C","Erreur de calcule"),
                                 ("E","Cote erroné"),
                                 ("A","Autres"),
-                                ], string="Nature")
+                                ], string="Type")
     description = fields.Text(string="Description")
+    mention = fields.Selection([
+                                ("GD","GD"),
+                                ("D","D"),
+								("ATFC","ATFC"),
+                                ("C","C"),
+								("S","S"),
+                                ("A","A"),
+                                ("AA","AA"),
+                                ("NAF","NAF"),
+                                ("ANAF","ANAF"),
+                                ], string="Mention")
 
     @api.onchange('cours')
     def onchangePromotion(self):
         if self.cours:
             self.enseignant = self.cours.enseignant
     
+    @api.onchange('etudiant')
+    def onchangeEtudiant(self):
+        if self.etudiant:
+            self.mention = self.etudiant.mention
 recours()
 
 class enseignant(models.Model):
@@ -79,5 +72,10 @@ class enseignant(models.Model):
     name = fields.Char(string="Nom", required=True)
     cours = fields.One2many('esforca.cours','enseignant',"Cours")
     recours = fields.One2many('esforca.recours','enseignant',"Recours")
+
+    @api.multi
+    def _get_report_base_filename(self):
+        self.ensure_one()
+        return "Recours_"+self.name
     
 enseignant()

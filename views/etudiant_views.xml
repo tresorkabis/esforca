@@ -6,10 +6,9 @@
             <field name="model">esforca.etudiant</field>
             <field name="arch" type="xml">
                 <tree string="Liste des etudiants">
-                    <field name="complete_name"/>
+                    <field name="name"/>
                     <field name="promotion"/>
-                    <field name="section"/>
-                    <field name="points"/>
+                    <field name="mention"/>
                     <field name="recours"/>
                 </tree>
             </field>
@@ -26,20 +25,14 @@
                             <div>
                                 <h1>
                                     <field name="name" placeholder="Nom" style="width: 80%%"/>
-                                    <br/>
-                                    <field name="postnom" placeholder="Postnom" style="width: 40%%"/>
-                                    <field name="prenom" placeholder="Prénom" style="width: 40%%"/>
                                 </h1>
                             </div>
                         </div>
                         <group col="6">
                             <field name="promotion" colspan="3"/>
-                            <field name="section" colspan="3"/>
+                            <field name="mention" colspan="3"/>
                         </group>
                         <notebook>
-                            <page string="Grille">
-                                <field name="points" nolabel="1"/>
-                            </page>
                             <page string="Recours">
                                 <field name="recours" nolabel="1"/>
                             </page>

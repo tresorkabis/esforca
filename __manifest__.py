@@ -12,7 +12,7 @@
         "Cédrick NSENDA <tresorkabis@gmail.com>",
     ],
     "depends": [
-        "base",
+        'base',
     ],
     "data": [
         "security/security.xml",
@@ -21,19 +21,18 @@
         "views/esforca_menu.xml",
         "views/etudiant_views.xml",
         "views/promotion_views.xml",
-        "views/section_views.xml",
         "views/cours_views.xml",
         "views/recours_views.xml",
-        "views/point_views.xml",
         "views/enseignant_views.xml",
+        "report/recours_enseignant.xml",
     ],
     "demo": [
     ],
     "qweb": [
-        "static/src/xml/*.xml",
+        #"static/src/xml/*.xml",
     ],
     "images": [
-        'static/description/banner.png'
+        #'static/description/banner.png'
     ],
     "external_dependencies": {
         "python": [],
