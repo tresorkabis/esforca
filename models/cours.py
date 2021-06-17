@@ -2,18 +2,22 @@
 
 from odoo import models, fields, api
 
+
 class cours(models.Model):
     _name = 'esforca.cours'
     _description = "Les cours"
     _rec_name = 'complete_name'
     _order = 'complete_name'
-    
+
     name = fields.Char(string="Titre", required=True)
     complete_name = fields.Char("Cours", compute='_compute_complete_name',
-        store=True)
-    promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
-    enseignant = fields.Many2one('esforca.enseignant', string="Enseignant", required=True)
+                                store=True)
+    promotion = fields.Many2one(
+        'esforca.promotion', string="Promotion", required=True)
+    enseignant = fields.Many2one(
+        'esforca.enseignant', string="Enseignant", required=True)
     ponderation = fields.Integer(string="Pondération")
+    etudiants = fields.Many2many('esforca.etudiant', string="Etudiants")
 
     @api.depends('name', 'promotion')
     def _compute_complete_name(self):
@@ -22,60 +26,81 @@ class cours(models.Model):
                 c.complete_name = '%s (%s)' % (c.name, c.promotion.name)
             else:
                 c.complete_name = c.name
-    
+
+    @api.multi
+    def _get_report_base_filename(self):
+        self.ensure_one()
+        return "Fiche_"+self.name+"_"+self.enseignant.name+"_"+self.promotion.name
+
+    @api.multi
+    def _get_report_fiche_filename(self):
+        self.ensure_one()
+        return "Fiche_"+self.name
+
+
 cours()
+
 
 class recours(models.Model):
     _name = 'esforca.recours'
     _description = "Les recours"
-    
-    name = fields.Char(string="Numéro", default = lambda self: self.env["ir.sequence"].next_by_code("esforca.recours"))
-    etudiant = fields.Many2one('esforca.etudiant', string="Etudiant", required=True)
+
+    name = fields.Char(
+        string="Numéro", default=lambda self: self.env["ir.sequence"].next_by_code("esforca.recours"))
+    etudiant = fields.Many2one(
+        'esforca.etudiant', string="Etudiant", required=True)
     cours = fields.Many2one('esforca.cours', string="Cours", required=True)
-    enseignant = fields.Many2one('esforca.enseignant', string="Enseignant", required=True)
-    promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
-    user_id = fields.Many2one('res.users', string="Enregistré par", default=lambda self: self.env.user)
+    enseignant = fields.Many2one(
+        'esforca.enseignant', string="Enseignant", required=True)
+    promotion = fields.Many2one(
+        'esforca.promotion', string="Promotion", required=True)
+    user_id = fields.Many2one(
+        'res.users', string="Enregistré par", default=lambda self: self.env.user)
     nature = fields.Selection([
-                                ("O","Omission de cote"),
-                                ("C","Erreur de calcule"),
-                                ("E","Cote erroné"),
-                                ("A","Autres"),
-                                ], string="Type")
+        ("O", "Omission de cote"),
+        ("C", "Erreur de calcule"),
+        ("E", "Cote erroné"),
+        ("A", "Autres"),
+    ], string="Type")
     description = fields.Text(string="Description")
     mention = fields.Selection([
-                                ("GD","GD"),
-                                ("D","D"),
-								("ATFC","ATFC"),
-                                ("C","C"),
-								("S","S"),
-                                ("A","A"),
-                                ("AA","AA"),
-                                ("NAF","NAF"),
-                                ("ANAF","ANAF"),
-                                ], string="Mention")
+        ("GD", "GD"),
+        ("D", "D"),
+        ("ATFC", "ATFC"),
+        ("C", "C"),
+        ("S", "S"),
+        ("A", "A"),
+        ("AA", "AA"),
+        ("NAF", "NAF"),
+        ("ANAF", "ANAF"),
+    ], string="Mention")
 
     @api.onchange('cours')
     def onchangePromotion(self):
         if self.cours:
             self.enseignant = self.cours.enseignant
-    
+
     @api.onchange('etudiant')
     def onchangeEtudiant(self):
         if self.etudiant:
             self.mention = self.etudiant.mention
+
+
 recours()
+
 
 class enseignant(models.Model):
     _name = 'esforca.enseignant'
     _description = "Les enseignants"
-    
+
     name = fields.Char(string="Nom", required=True)
-    cours = fields.One2many('esforca.cours','enseignant',"Cours")
-    recours = fields.One2many('esforca.recours','enseignant',"Recours")
+    cours = fields.One2many('esforca.cours', 'enseignant', "Cours")
+    recours = fields.One2many('esforca.recours', 'enseignant', "Recours")
 
     @api.multi
     def _get_report_base_filename(self):
         self.ensure_one()
         return "Recours_"+self.name
-    
+
+
 enseignant()

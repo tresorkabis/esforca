@@ -9,6 +9,7 @@
                     <field name="complete_name"/>
                     <field name="promotion"/>
                     <field name="enseignant"/>
+                    <field name="etudiants"/>
                 </tree>
             </field>
         </record>
@@ -25,6 +26,11 @@
                             <field name="enseignant" colspan="2"/>
                             <field name="ponderation" colspan="2"/>
                         </group>
+                        <notebook>
+                            <page string="Etudiants">
+                                <field name="etudiants" nolabel="1" domain="[('promotion','=',promotion)]"/>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
             </field>

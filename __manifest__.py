@@ -1,9 +1,9 @@
 {
-    "name": "ESFORCA", 
+    "name": "ESFORCA",
     "summary": """ESFORCA Management System""",
     'sequence': 1,
-    "version": '1.0',   
-    "category": 'Management',   
+    "version": '1.0',
+    "category": 'Management',
     "license": "AGPL-3",
     "website": "http://www.esforca.cd",
     "author": "ESFORCA",
@@ -25,14 +25,16 @@
         "views/recours_views.xml",
         "views/enseignant_views.xml",
         "report/recours_enseignant.xml",
+        "report/fiche_prestation.xml",
+        "report/fiche_misession.xml",
     ],
     "demo": [
     ],
     "qweb": [
-        #"static/src/xml/*.xml",
+        # "static/src/xml/*.xml",
     ],
     "images": [
-        #'static/description/banner.png'
+        # 'static/description/banner.png'
     ],
     "external_dependencies": {
         "python": [],

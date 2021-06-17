@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="fiche_misession">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div >
+                            <div class="page">
+                                <center>
+                                    <div>
+                                        <h3>FICHE DE COTE MI-SESSION 2020 - 2021</h3>
+                                    </div>
+                                </center>
+
+                                <div class="row">
+                                    <table class="table table-bordered" style="width:95%;margin-left:20px;">
+                                        <tr>
+                                            <td style="width:30%;">
+                                                Titulaire:
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong><t t-esc="o.enseignant.name"/></strong>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                Intitulé du Cours (Promotion):
+                                            </td>
+                                            <td colspan="3">
+                                                <div >
+                                                    <strong><t t-esc="o.complete_name"/></strong>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="row">
+                                    <table class="table table-striped" style="width:95%; margin-left:20px;">
+                                        <thead>
+                                        <tr>
+                                            <th style="text-align:center;width:10%;border: 1px solid black;">
+                                                N°
+                                            </th>
+                                            <th style="text-align:center;width:42%;border: 1px solid black;">
+                                                NOMS
+                                            </th>
+                                            <th style="text-align:center;width:12%;border: 1px solid black;">
+                                                INTERRO/5
+                                            </th>
+                                            <th style="text-align:center;width:12%;border: 1px solid black;">
+                                                TP/5
+                                            </th>
+                                            <th style="text-align:center;width:12%;border: 1px solid black;">
+                                                EXAMEN/5
+                                            </th>
+                                            <th style="text-align:center;width:12%;border: 1px solid black;">
+                                                MOYENNE/20
+                                            </th>
+                                        </tr>
+                                       </thead>
+                                       <tbody>
+                                       <t t-set="n" t-value="0" />
+                                        <tr t-foreach="o.etudiants" t-as="i">
+                                            <t t-set="n" t-value="n+1" />
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                <strong><t t-esc="n"/></strong>
+                                            </td>
+                                            <td style="width:10%;border: 1px solid black;">
+                                                <strong><t t-esc="i.name"/></strong>
+                                            </td>
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:50%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                
+                                            </td>
+                                        </tr>
+                                       </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        <report id="report_fiche_misession" model="esforca.cours" string="Fiche de Cote" print_report_name="(object._get_report_fiche_filename())" menu="True" name="esforca.fiche_misession" file="esforca.fiche_misession" report_type="qweb-pdf" />
+    </data>
+</odoo>  
