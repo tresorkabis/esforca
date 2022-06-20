@@ -18,6 +18,23 @@ class cours(models.Model):
         'esforca.enseignant', string="Enseignant", required=True)
     ponderation = fields.Integer(string="Pondération")
     etudiants = fields.Many2many('esforca.etudiant', string="Etudiants")
+    etudiants_r = fields.Many2many('esforca.etudiant', string="Etudiants")
+    nombre = fields.Integer("Nombre d'étudiants", default=0,
+                            compute='_compute_etudiant', readonly=True)
+    volume = fields.Integer("Volume horaire", default=0,
+                            compute='_compute_volume', readonly=True)
+
+    @api.depends('etudiants')
+    def _compute_etudiant(self):
+        for record in self:
+            if record.etudiants:
+                record.nombre = len(record.etudiants)
+
+    @api.depends('ponderation')
+    def _compute_volume(self):
+        for record in self:
+            if record.ponderation:
+                record.volume = record.ponderation * 15
 
     @api.depends('name', 'promotion')
     def _compute_complete_name(self):
@@ -35,7 +52,7 @@ class cours(models.Model):
     @api.multi
     def _get_report_fiche_filename(self):
         self.ensure_one()
-        return "Fiche_"+self.name
+        return "Fiche_"+self.name+"_"+self.promotion.name
 
 
 cours()
@@ -58,7 +75,7 @@ class recours(models.Model):
         'res.users', string="Enregistré par", default=lambda self: self.env.user)
     nature = fields.Selection([
         ("O", "Omission de cote"),
-        ("C", "Erreur de calcule"),
+        ("C", "Erreur de calcul"),
         ("E", "Cote erroné"),
         ("A", "Autres"),
     ], string="Type")
@@ -101,6 +118,11 @@ class enseignant(models.Model):
     def _get_report_base_filename(self):
         self.ensure_one()
         return "Recours_"+self.name
+
+    @api.multi
+    def _get_report_filename(self):
+        self.ensure_one()
+        return "Charge_"+self.name
 
 
 enseignant()

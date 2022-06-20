@@ -27,6 +27,9 @@
         "report/recours_enseignant.xml",
         "report/fiche_prestation.xml",
         "report/fiche_misession.xml",
+        "report/liste_etudiant.xml",
+        "report/fiche_session_recup.xml",
+        "report/charge_horaire.xml",
     ],
     "demo": [
     ],

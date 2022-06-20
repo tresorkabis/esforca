@@ -9,19 +9,19 @@
                             <div class="page">
                                 <center>
                                     <div>
-                                        <h3>LISTE DES RECOURS 1er SESSION 2019 - 2020</h3>
+                                        <h3>LISTE DES RECOURS 2eme SESSION 2020 - 2021</h3>
                                     </div>
                                 </center>
 
                                 <div class="row mt32">
                                     <table class="table table-bordered" style="width:60%; margin-left:50px;">
                                         <tr>
-                                            <td>
+                                            <td style="border: 1px solid black;">
                                                 <div >
                                                     <strong>Nom de l'Enseignant : </strong>
                                                 </div>
                                             </td>
-                                            <td>
+                                            <td style="border: 1px solid black;">
                                                 <div >
                                                     <strong>
                                                         <t t-esc="o.name"/>
@@ -33,37 +33,37 @@
                                 </div>
                                 <div style="height:20px;">
                                 </div>
-                                <table class="table table-bordered" style="margin-top:10px;border-color:black">
+                                <table class="table table-striped" style="border: 1px solid black;margin-top:10px;border-color:black">
                                     <thead>
-                                        <tr>
-                                            <th>Etudiant(e)</th>
-                                            <th>Cours</th>
-                                            <th>Type de recours</th>
-                                            <th>Décision de l'Enseignant</th>
-                                            <th>Décision du jury</th>
+                                        <tr style="border: 1px solid black;">
+                                            <th style="border: 1px solid black;">Etudiant(e)</th>
+                                            <th style="border: 1px solid black;">Cours</th>
+                                            <th style="border: 1px solid black;">Type de recours</th>
+                                            <th style="border: 1px solid black;">Décision de l'Enseignant</th>
+                                            <th style="border: 1px solid black;">Décision du jury</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr t-foreach="o.recours" t-as="r">
-                                            <td>
+                                            <td style="border: 1px solid black;">
                                                 <t t-if="r.etudiant">
                                                     <span t-field="r.etudiant.name"/>
                                                 </t>
                                             </td>
-                                            <td>
+                                            <td style="border: 1px solid black;">
                                                 <t t-if="r.etudiant">
                                                     <span t-field="r.cours.complete_name"/>
                                                 </t>
                                             </td>
-                                            <td>
+                                            <td style="border: 1px solid black;">
                                                 <t t-if="r.etudiant">
                                                     <span t-field="r.nature"/>
                                                 </t>
                                             </td>
-                                            <td >
+                                            <td style="border: 1px solid black;">
 
                                             </td>
-                                            <td>
+                                            <td style="border: 1px solid black;">
 
                                             </td>
 
@@ -75,10 +75,10 @@
                                     <div class="col-4">
                                         <table class="table table-sm border-black o_total">
                                             <tr>
-                                                <td>
+                                                <td style="border: 1px solid black;">
                                                     <strong>Total</strong>
                                                 </td>
-                                                <td class="text-right">
+                                                <td style="border: 1px solid black;" class="text-right">
                                                     <span t-esc="len(o.recours)"/>
                                                 </td>
                                             </tr>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="liste_etudiant">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div >
+                            <div class="page">
+                                <center>
+                                    <div>
+                                        <h3>PARTICIPANTS A LA MI SESSION 2021 - 2022</h3>
+                                        <h3><strong><t t-esc="o.name"/></strong></h3>
+                                    </div>
+                                </center>
+                                
+                                <div class="row">
+                                    <table class="table table-striped" style="width:95%; margin-left:20px;">
+                                        <thead>
+                                        <tr>
+                                            <th style="text-align:center;width:10%;border: 1px solid black;">
+                                                NUMERO
+                                            </th>
+                                            <th style="text-align:center;width:60%;border: 1px solid black;">
+                                                NOMS
+                                            </th>
+                                            <th style="text-align:center;width:30%;border: 1px solid black;">
+                                                Observation
+                                            </th>
+                                        </tr>
+                                       </thead>
+                                       <tbody>
+                                       <t t-set="n" t-value="0" />
+                                        <tr t-foreach="o.etudiants" t-as="e">
+                                        <t t-set="n" t-value="n+1" />
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                <t t-esc="n"/>
+                                            </td>
+                                            <td style="text-align:left;width:60%;border: 1px solid black;">
+                                                <t t-esc="e.name"/>
+                                            </td>
+                                            <td style="text-align:center;width:30%;border: 1px solid black;">
+                                                
+                                            </td>
+                                        </tr>
+                                       </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        <report id="report_liste_etudiant" model="esforca.promotion" string="Liste des participants" print_report_name="(object._get_report_fiche_filename())" menu="True" name="esforca.liste_etudiant" file="esforca.liste_etudiant" report_type="qweb-pdf" />
+    </data>
+</odoo>  

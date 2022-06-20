@@ -25,10 +25,15 @@
                             <field name="promotion" colspan="2"/>
                             <field name="enseignant" colspan="2"/>
                             <field name="ponderation" colspan="2"/>
+                            <field name="nombre" colspan="2"/>
+                            <field name="volume" colspan="2"/>
                         </group>
                         <notebook>
                             <page string="Etudiants">
                                 <field name="etudiants" nolabel="1" domain="[('promotion','=',promotion)]"/>
+                            </page>
+                            <page string="Etudiants Récuperés">
+                                <field name="etudiants_r" nolabel="1" domain="[('promotion','=',promotion)]"/>
                             </page>
                         </notebook>
                     </sheet>

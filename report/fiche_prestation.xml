@@ -5,15 +5,15 @@
             <t t-call="web.html_container">
                 <t t-foreach="docs" t-as="o">
                     <t t-call="web.internal_layout">
-                        <div >
-                            <div class="page">
+                        <div style="margin-top:-25px;padding-top:25px;">
+                            <div class="page" style="padding:0px;">
                                 <center>
-                                    <div>
-                                        <h3>FICHE DE PRESTATION 2020 - 2021</h3>
-                                    </div>
+                                    
+                                        <strong>FICHE DE PRESTATION 2021 - 2022</strong>
+                                    
                                 </center>
 
-                                <div class="row">
+                                <div class="row" >
                                     <table class="table table-bordered" style="width:95%;margin-left:20px;">
                                         <tr>
                                             <td style="width:30%;">
@@ -89,7 +89,7 @@
                                                 Heures prestées
                                             </th>
                                             <th style="text-align:center;width:10%;border: 1px solid black;">
-                                                Cumul heures prestées
+                                                Cumul h prestées
                                             </th>
                                             <th style="text-align:center;width:50%;border: 1px solid black;">
                                                 Matières
