@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="recours_enseignant">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div >
+                            <div class="page">
+                                <center>
+                                    <div>
+                                        <h3>LISTE DES RECOURS 2024 - 2025</h3>
+                                    </div>
+                                </center>
+
+                                <div class="row mt32">
+                                    <table class="table table-bordered" style="width:60%; margin-left:50px;">
+                                        <tr>
+                                            <td style="border: 1px solid black;">
+                                                <div >
+                                                    <strong>Nom de l'Enseignant : </strong>
+                                                </div>
+                                            </td>
+                                            <td style="border: 1px solid black;">
+                                                <div >
+                                                    <strong>
+                                                        <t t-esc="o.name"/>
+                                                    </strong>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div style="height:20px;">
+                                </div>
+                                <table class="table table-striped" style="border: 1px solid black;margin-top:10px;border-color:black">
+                                    <thead>
+                                        <tr style="border: 1px solid black;">
+                                            <th style="border: 1px solid black;">Etudiant(e)</th>
+                                            <th style="border: 1px solid black;">Cours</th>
+                                            <th style="border: 1px solid black;">Type de recours</th>
+                                            <th style="border: 1px solid black;">Décision de l'Enseignant</th>
+                                            <th style="border: 1px solid black;">Décision du jury</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.recours" t-as="r">
+                                            <td style="border: 1px solid black;">
+                                                <t t-if="r.etudiant">
+                                                    <span t-field="r.etudiant.name"/>
+                                                </t>
+                                            </td>
+                                            <td style="border: 1px solid black;">
+                                                <t t-if="r.etudiant">
+                                                    <span t-field="r.cours.complete_name"/>
+                                                </t>
+                                            </td>
+                                            <td style="border: 1px solid black;">
+                                                <t t-if="r.etudiant">
+                                                    <span t-field="r.nature"/>
+                                                </t>
+                                            </td>
+                                            <td style="border: 1px solid black;">
+
+                                            </td>
+                                            <td style="border: 1px solid black;">
+
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="row justify-content-end">
+                                    <div class="col-4">
+                                        <table class="table table-sm border-black o_total">
+                                            <tr>
+                                                <td style="border: 1px solid black;">
+                                                    <strong>Total</strong>
+                                                </td>
+                                                <td style="border: 1px solid black;" class="text-right">
+                                                    <span t-esc="len(o.recours)"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        <report id="report_recours_enseignant" model="esforca.enseignant" string="Recours" print_report_name="(object._get_report_base_filename())" menu="True" name="esforca.recours_enseignant" file="esforca.recours_enseignant" report_type="qweb-pdf" />
+    </data>
+</odoo>  

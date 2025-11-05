@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="fiche_prestation">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div style="margin-top:-25px;padding-top:25px;">
+                            <div class="page" style="padding:0px;">
+                                <center>
+                                    
+                                        <strong>FICHE DE PRESTATION 2025 - 2026</strong>
+                                    
+                                </center>
+
+                                <div class="row" >
+                                    <table class="table table-bordered" style="width:95%;margin-left:20px;">
+                                        <tr>
+                                            <td style="width:30%;">
+                                                Titulaire:
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong><t t-esc="o.enseignant.name"/></strong>
+                                                </div>
+                                            </td>
+                                            <td colspan="2">
+                                                Téléphone:
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Intitulé du Cours (Promotion):
+                                            </td>
+                                            <td colspan="3">
+                                                <div >
+                                                    <strong><t t-esc="o.complete_name"/></strong>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Volume horaire:
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong>
+                                                        <t t-set="volume" t-value="int(15 * o.ponderation)" />
+                                                        <t t-esc="volume"/>
+                                                    </strong>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                Nbre de séances:
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong>
+                                                        <t t-set="nombre" t-value="int(volume / 3)" />
+                                                        <t t-esc="nombre"/>
+                                                    </strong>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Date de début :
+                                            </td>
+                                            <td>
+                                                ......../......../2025
+                                            </td>
+                                            <td>
+                                                Date de fin :
+                                            </td>
+                                            <td>
+                                                ......../......../2025
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="row">
+                                    <table class="table table-striped" style="width:95%; margin-left:20px;">
+                                        <thead>
+                                        <tr>
+                                            <th style="text-align:center;width:10%;border: 1px solid black;">
+                                                Date
+                                            </th>
+                                            <th style="text-align:center;width:8%;border: 1px solid black;">
+                                                Heures<br/>prestées
+                                            </th>
+                                            <th style="text-align:center;width:8%;border: 1px solid black;">
+                                                Cumul h<br/>prestées
+                                            </th>
+                                            <th style="text-align:center;width:50%;border: 1px solid black;">
+                                                Matières
+                                            </th>
+                                            <th style="text-align:center;width:8%;border: 1px solid black;">
+                                                Signature<br/>Ens
+                                            </th>
+                                            <th style="text-align:center;width:8%;border: 1px solid black;">
+                                                Visa<br/>Section
+                                            </th>
+											<th style="text-align:center;width:8%;border: 1px solid black;">
+                                                Visa<br/>Apparit.
+                                            </th>
+                                        </tr>
+                                       </thead>
+                                       <tbody>
+                                        <tr t-foreach="range(int(nombre))" t-as="i">
+                                            <td style="text-align:center;width:10%;border: 1px solid black;">
+                                                /
+                                            </td>
+                                            <td style="text-align:center;width:8%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:8%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:50%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:8%;border: 1px solid black;">
+                                                
+                                            </td>
+                                            <td style="text-align:center;width:8%;border: 1px solid black;">
+                                                
+                                            </td>
+											<td style="text-align:center;width:8%;border: 1px solid black;">
+                                                
+                                            </td>
+                                        </tr>
+                                       </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        <report id="report_fiche_prestation" model="esforca.cours" string="Fiche de prestation" print_report_name="(object._get_report_base_filename())" menu="True" name="esforca.fiche_prestation" file="esforca.fiche_prestation" report_type="qweb-pdf" />
+    </data>
+</odoo>  

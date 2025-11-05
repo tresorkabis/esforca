@@ -1,0 +1,51 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_recours_tree">
+            <field name="name">esforca.recours.tree</field>
+            <field name="model">esforca.recours</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des recours">
+                    <field name="name"/>
+                    <field name="etudiant"/>
+                    <field name="mention"/>
+                    <field name="cours"/>
+                    <field name="enseignant"/>
+                    <field name="nature"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_recours_form">
+            <field name="name">esforca.recours.form</field>
+            <field name="model">esforca.recours</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire recours">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="promotion"/>
+                            <field name="etudiant" domain="[('promotion','=',promotion)]"/>
+                            <field name="mention"/>
+                            <field name="cours" domain="[('promotion','=',promotion)]" />
+                            <field name="enseignant" />
+                            <field name="nature" />
+                            <field name="description" />
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_recours_action">
+            <field name="name">Recours</field>
+            <field name="res_model">esforca.recours</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_recours" parent="esforca_root" action="esforca_recours_action" sequence="0"/>
+
+    </data>
+</odoo>

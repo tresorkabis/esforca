@@ -1,0 +1,42 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_point_tree">
+            <field name="name">esforca.point.tree</field>
+            <field name="model">esforca.point</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des points">
+                    <field name="complete_name"/>
+                    <field name="name"/>
+                    <field name="etudiant"/>
+                    <field name="cours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_point_form">
+            <field name="name">esforca.point.form</field>
+            <field name="model">esforca.point</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire point">
+                    <sheet>
+                        <group col="6">
+                            <field name="etudiant" colspan="2"/>
+                            <field name="cours" colspan="2"/>
+                            <field name="name" colspan="2"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_point_action">
+            <field name="name">Points</field>
+            <field name="res_model">esforca.point</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_point" parent="esforca_root" action="esforca_point_action"/>
+
+    </data>
+</odoo>

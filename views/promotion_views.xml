@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="esforca_promotion_tree">
+            <field name="name">esforca.promotion.tree</field>
+            <field name="model">esforca.promotion</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des promotions">
+                    <field name="name"/>
+                    <field name="etudiants"/>
+                    <field name="cours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="esforca_promotion_form">
+            <field name="name">esforca.promotion.form</field>
+            <field name="model">esforca.promotion</field>
+            <field name="arch" type="xml">
+                <form string="Formulaire promotion">
+                    <sheet>
+                        <group col="4">
+                            <field name="name" colspan="2"/>
+                        </group>
+                        <notebook>
+                            <page string="Etudiants">
+                                <field name="etudiants" nolabel="1"/>
+                            </page>
+                            <page string="Cours">
+                                <field name="cours" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="esforca_promotion_action">
+            <field name="name">Promotion</field>
+            <field name="res_model">esforca.promotion</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_promotion" parent="esforca_root" action="esforca_promotion_action"/>
+
+    </data>
+</odoo>
