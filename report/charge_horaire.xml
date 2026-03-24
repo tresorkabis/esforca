@@ -4,51 +4,116 @@
         <template id="charge_horaire">
             <t t-call="web.html_container">
                 <t t-foreach="docs" t-as="o">
-                    <t t-call="web.internal_layout">
-                        <div >
-                            <div class="page">
-                                <center>
-                                    <div>
-                                        <h3>CHARGE HORAIRE 2021 - 2022</h3>
-                                        <h3><strong><t t-esc="o.name"/></strong></h3>
+                    <t t-if="not company">
+                        <!-- Multicompany -->
+                        <t t-if="company_id">
+                            <t t-set="company" t-value="company_id"/>
+                        </t>
+                        <t t-elif="o and 'company_id' in o">
+                            <t t-set="company" t-value="o.company_id.sudo()"/>
+                        </t>
+                        <t t-else="else">
+                            <t t-set="company" t-value="res_company"/>
+                        </t>
+                    </t>
+                    <div class="page p5">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-12 mb4" style="text-align:center;">
+                
+                                    <div style="float:left;">
+                                        <img t-if="company.logo" style="max-height: 125px;" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
                                     </div>
-                                </center>
-                                
-                                <div class="row">
-                                    <table class="table table-striped" style="width:95%; margin-left:20px;">
-                                        <thead>
-                                        <tr>
-                                            <th style="text-align:center;width:10%;border: 1px solid black;">
-                                                N°
-                                            </th>
-                                            <th style="text-align:center;width:60%;border: 1px solid black;">
-                                                COURS (VH)
-                                            </th>
-                                            <th style="text-align:center;width:30%;border: 1px solid black;">
-                                                PROMOTION
-                                            </th>
-                                        </tr>
-                                       </thead>
-                                       <tbody>
-                                       <t t-set="n" t-value="0" />
-                                        <tr t-foreach="o.cours" t-as="e">
-                                        <t t-set="n" t-value="n+1" />
-                                            <td style="text-align:center;width:10%;border: 1px solid black;">
-                                                <t t-esc="n"/>
-                                            </td>
-                                            <td style="text-align:left;width:60%;border: 1px solid black;">
-                                                <t t-esc="e.name"/> (<t t-esc="e.volume"/>)
-                                            </td>
-                                            <td style="text-align:right;width:30%;border: 1px solid black;">
-                                                <t t-esc="e.promotion.name"/>
-                                            </td>
-                                        </tr>
-                                       </tbody>
-                                    </table>
+                                    
+                                        REPUBLIQUE DEMOCRATIQUE DU CONGO<br/>
+                                        Ministère de l’Enseignement Supérieur et Universitaire<br/>
+                                        Ecole Supérieure de Formation des Cadres<br/>
+                                        <h3>ESFORCA - INPP</h3>
+                                        Décret d’agrément N° 06/0106
+                                    
+                                </div>
+                            </div>
+                            <div t-if="company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 3px double black;"/>
                                 </div>
                             </div>
                         </div>
-                    </t>
+    
+                        <center>
+                            <div>
+                                <h4 style="font-style:italic;">Secrétariat Général Académique</h4>
+                            </div>
+                        </center>
+                        <div class="row">
+                            N/Réf. :........./ESFORCA/SGAC/DKM/021<br/><br/>
+                            A Monsieur le Professeur / Chef de Travaux / Assistant / Expert <strong><t t-esc="o.name"/></strong><br/><br/>
+                            <strong><u>Objet</u> : Octroi / Renouvellement de la charge horaire.</strong>
+                        </div>
+                        <div class="row m3">
+Monsieur, Madame, Mademoiselle,<br/>
+
+C’est avec un réel plaisir que nous vous annonçons le renouvellement (l’octroi) de votre charge horaire pour l’année académique 2021 – 2022, qui se présente comme suit :
+
+                        </div>
+                        <div class="row m4">
+                            <table class="table table-striped" style="width:100%;">
+                                <thead>
+                                <tr>
+                                    <th style="text-align:center;width:10%;border: 1px solid black;">
+                                        N°
+                                    </th>
+                                    <th style="text-align:center;width:35%;border: 1px solid black;">
+                                        COURS (VH)
+                                    </th>
+                                    <th style="text-align:center;width:15%;border: 1px solid black;">
+                                        PROMOTION
+                                    </th>
+                                    <th style="text-align:center;width:10%;border: 1px solid black;">
+                                        NHT
+                                    </th>
+                                    <th style="text-align:center;width:10%;border: 1px solid black;">
+                                        NHP
+                                    </th>
+                                    <th style="text-align:center;width:10%;border: 1px solid black;">
+                                        NH Total
+                                    </th>
+                                    <th style="text-align:center;width:10%;border: 1px solid black;">
+                                        Obs
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <t t-set="n" t-value="0" />
+                                <tr t-foreach="o.cours" t-as="e">
+                                <t t-set="n" t-value="n+1" />
+                                    <td style="text-align:center;width:10%;border: 1px solid black;">
+                                        <t t-esc="n"/>
+                                    </td>
+                                    <td style="text-align:left;width:35%;border: 1px solid black;">
+                                        <t t-esc="e.name"/>
+                                    </td>
+                                    <td style="text-align:right;width:15%;border: 1px solid black;">
+                                        <t t-esc="e.promotion.name"/>
+                                    </td>
+                                    <td style="text-align:center;width:10%;border: 1px solid black;">
+                                        <t t-esc="n"/>
+                                    </td>
+                                    <td style="text-align:center;width:10%;border: 1px solid black;">
+                                        <t t-esc="n"/>
+                                    </td>
+                                    <td style="text-align:center;width:10%;border: 1px solid black;">
+                                        <t t-esc="e.volume"/>
+                                    </td>
+                                    <td style="text-align:center;width:10%;border: 1px solid black;">
+                                        
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                
                 </t>
             </t>
         </template>

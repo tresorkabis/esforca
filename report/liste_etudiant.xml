@@ -9,7 +9,7 @@
                             <div class="page">
                                 <center>
                                     <div>
-                                        <h3>PARTICIPANTS A LA MI SESSION 2021 - 2022</h3>
+                                        <h3>LISTES DES ETUDIANTS 2022 - 2023</h3>
                                         <h3><strong><t t-esc="o.name"/></strong></h3>
                                     </div>
                                 </center>

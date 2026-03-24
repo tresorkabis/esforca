@@ -17,6 +17,7 @@
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
+        "report/report_templates.xml",
         "data/sequence.xml",
         "views/esforca_menu.xml",
         "views/etudiant_views.xml",
@@ -30,6 +31,7 @@
         "report/liste_etudiant.xml",
         "report/fiche_session_recup.xml",
         "report/charge_horaire.xml",
+        "report/liste_tfc.xml",
     ],
     "demo": [
     ],

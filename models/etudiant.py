@@ -2,7 +2,6 @@
 
 from odoo import models, fields, api
 
-
 class etudiant(models.Model):
     _name = 'esforca.etudiant'
     _description = "Les etudiants"
@@ -25,9 +24,19 @@ class etudiant(models.Model):
         ("ANAF", "ANAF"),
     ], string="Mention")
 
-
 etudiant()
 
+class courssuivi(models.Model):
+    _name = 'esforca.courssuivi'
+    _description = "Les cours suivis"
+    _rec_name = 'name'
+    _order = 'name'
+
+    name = fields.Char(string="Nom", required=True)
+    name = fields.Char(
+        string="Numéro", default=lambda self: self.env["ir.sequence"].next_by_code("esforca.recours"))
+
+courssuivi()
 
 class promotion(models.Model):
     _name = 'esforca.promotion'
@@ -43,6 +52,10 @@ class promotion(models.Model):
     def _get_report_fiche_filename(self):
         self.ensure_one()
         return "Liste_"+self.name
-
+    
+    @api.multi
+    def _get_report_fiche_tfcstage(self):
+        self.ensure_one()
+        return "Fiche Stage et TFC "+self.name
 
 promotion()
