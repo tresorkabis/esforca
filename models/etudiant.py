@@ -48,6 +48,8 @@ class promotion(models.Model):
     etudiants = fields.One2many('esforca.etudiant', 'promotion', "Etudiants")
     cours = fields.One2many('esforca.cours', 'promotion', "Cours")
 
+    annee = fields.Char(string="Année Académique", required=True, default="2025 - 2026")
+
     @api.multi
     def _get_report_fiche_filename(self):
         self.ensure_one()
