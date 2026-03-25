@@ -23,6 +23,7 @@ class etudiant(models.Model):
         ("NAF", "NAF"),
         ("ANAF", "ANAF"),
     ], string="Mention")
+    is_priseEnCharge = fields.Boolean(default=False)
 
 etudiant()
 
@@ -49,6 +50,7 @@ class promotion(models.Model):
     cours = fields.One2many('esforca.cours', 'promotion', "Cours")
 
     annee = fields.Char(string="Année Académique", required=True, default="2025 - 2026")
+    frais = fields.Integer(string="Frais", default=350)
 
     @api.multi
     def _get_report_fiche_filename(self):

@@ -10,5 +10,15 @@
             <field name="number_increment">1</field>
             <field name="implementation">no_gap</field>
         </record>
+
+        <!-- Sequences for esforca.payements -->
+        <record id="seq_payements" model="ir.sequence">
+            <field name="name">Payements</field>
+            <field name="code">esforca.payements</field>
+            <field name="prefix">P</field>
+            <field name="padding">0</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+        </record>
     </data>
 </odoo>

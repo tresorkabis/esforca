@@ -57,6 +57,22 @@ class cours(models.Model):
 
 cours()
 
+class payements(models.Model):
+    _name = "esforca.payements"
+    _description = "Les payements"
+
+    name = fields.Char(string="Numéro", default=lambda self: self.env["ir.sequence"].next_by_code("esforca.payements"))
+    etudiant = fields.Many2one('esforca.etudiant', string="Etudiant", required=True)
+    image = fields.Binary("Image")
+    montant = fields.Integer(string="Montant", default=0)
+    promotion = fields.Many2one('esforca.promotion', string="Promotion", required=True)
+    datePayement = fields.Date(default=fields.Datetime.now)
+
+    @api.onchange('etudiant')
+    def onchangeEtudiant(self):
+        if self.etudiant:
+            self.promotion = self.etudiant.promotion
+
 
 class recours(models.Model):
     _name = 'esforca.recours'
